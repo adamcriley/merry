@@ -17,19 +17,19 @@ Open the "How to read a clue" panel on the page for the symbol key.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The whole game: page, styles, code and (scrambled) puzzle data |
+| `cryptmas.html` | The whole game: page, styles, code and (scrambled) puzzle data |
 | `README.md` | This file |
 | `leaderboard-apps-script.gs` | Optional: the Google Apps Script that powers the leaderboard |
 
 ## Hosting on GitHub Pages
 
-1. Put `index.html` in the root of the repo.
+1. Put `cryptmas.html` in the root of the repo.
 2. Go to **Settings â†’ Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 4. Choose your main branch and the `/ (root)` folder, then **Save**.
 5. After a minute or two the site is live at `https://<your-username>.github.io/<repo-name>/`.
 
-The file must be named `index.html` to load at the plain address. Any other name works too, but the link then has to include it (`.../cryptmas.html`).
+The file must be named `cryptmas.html` to load at the plain address. Any other name works too, but the link then has to include it (`.../cryptmas.html`).
 
 ## Setting up the leaderboard (one time)
 
@@ -42,7 +42,7 @@ The leaderboard stores scores in a Google Sheet through a small Apps Script web 
    - **Who has access:** Anyone
 4. Click **Deploy** and approve the permissions prompt.
 5. Copy the **Web app URL**. It ends in `/exec`.
-6. In `index.html`, find this line near the top of the script and paste the URL between the quotes:
+6. In `cryptmas.html`, find this line near the top of the script and paste the URL between the quotes:
 
    ```js
    const LB_URL="";
@@ -54,7 +54,7 @@ If you change the Apps Script code later, use **Deploy â†’ Manage deployments â†
 
 ## Before sharing the link
 
-- Confirm `const TEST_ENABLED=false;` in `index.html`. When it is `true`, anyone can open the test panel with `?test=1`.
+- Confirm `const TEST_ENABLED=false;` in `cryptmas.html`. When it is `true`, anyone can open the test panel with `?test=1`.
 - Open the live site, enter a name, solve a puzzle, and check that a row appears in your Google Sheet.
 - Send the link on December 1. Before then the page shows a locked calendar.
 
@@ -62,15 +62,15 @@ If you change the Apps Script code later, use **Deploy â†’ Manage deployments â†
 
 | Problem | Fix |
 | --- | --- |
-| Site shows a 404 | Check that Pages is enabled, that the file is named `index.html`, and wait a couple of minutes |
+| Site shows a 404 | Check that Pages is enabled, that the file is named `cryptmas.html`, and wait a couple of minutes |
 | Leaderboard is empty or says unavailable | Check that `LB_URL` is pasted correctly and that the Apps Script access is set to **Anyone** |
-| Scores don't show up in the Sheet | Redeploy the Apps Script as a **New version** and make sure the URL in `index.html` matches |
+| Scores don't show up in the Sheet | Redeploy the Apps Script as a **New version** and make sure the URL in `cryptmas.html` matches |
 | Someone lost their progress or name | Progress lives in their browser. A different browser, device or private window starts fresh |
 | Wrong day shown | The calendar follows the player's device clock and date |
 
 ## A note on spoilers
 
-The puzzle data inside `index.html` is scrambled, so the answers aren't readable in view-source. This keeps out casual peeking, but it is not real security. Anyone determined enough could still decode it. Please don't spoil it for others!
+The puzzle data inside `cryptmas.html` is scrambled, so the answers aren't readable in view-source. This keeps out casual peeking, but it is not real security. Anyone determined enough could still decode it. Please don't spoil it for others!
 
 ## Built with
 
