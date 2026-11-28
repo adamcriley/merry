@@ -6,6 +6,7 @@
 <title>Cryptmas Advent Calendar</title>
 <style>
 :root{--bg:#ffffff;--panel:#f8f3ec;--ink:#1d2b24;--dim:#5b6a62;--gold:#e0a93a;--red:#b3202a;--green:#1f6b45;--bad:#c2410c;--line:#dccfbf}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
 body{margin:0;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:18px/1.5 Georgia,'Times New Roman',serif;min-height:100vh}
 main{max-width:640px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(60px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
@@ -21,7 +22,8 @@ summary{cursor:pointer;color:var(--red)}
 .sec{margin-bottom:26px}
 #cal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:26px}
 #cal:empty{display:none}
-.door{aspect-ratio:1;position:relative;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.25rem;cursor:pointer;min-height:0}
+.door{position:relative;min-width:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.25rem;cursor:pointer;min-height:0}
+.door::before{content:"";display:block;padding-top:100%}
 .door:disabled{cursor:default;opacity:.6}
 .door:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .door .bk,.door .fr{position:absolute;inset:0;border-radius:8px;display:flex;align-items:center;justify-content:center}
@@ -258,6 +260,9 @@ function drawLB(){
   out+="<h2 style='margin-top:20px'>Overall</h2>"+(o.length?tbl(["#","Name","Solved · total time"],o.map((r,i)=>"<tr class='"+(r.id===P.id?"me":"")+"'><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+r.n+" · "+fmt(r.t)+"</td></tr>").join("")):"<p class='sub'>Nothing yet.</p>");
   el.innerHTML=out;
 }
+const relayout=()=>{const c=$("cal");if(!c)return;c.style.display="none";void c.offsetHeight;c.style.display=""};
+window.addEventListener("orientationchange",()=>{relayout();setTimeout(relayout,250)});
+window.addEventListener("resize",()=>{relayout();setTimeout(relayout,150)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;const o=today;calcToday();if(o!==today){render();send()}loadLB()});
 render();send();loadLB();setInterval(loadLB,60000);
 </script></body></html>
