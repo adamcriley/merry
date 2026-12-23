@@ -50,7 +50,7 @@ summary{cursor:pointer;color:var(--red)}
 .tm small{font-size:.8rem;color:var(--dim);margin-left:8px}
 .row{display:flex;gap:8px}
 input{flex:1;min-width:0;font:inherit;font-size:1.2rem;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink)}
-#in{letter-spacing:.12em;text-transform:uppercase}
+#in,#bin{letter-spacing:.12em;text-transform:uppercase}
 input:focus{outline:3px solid var(--red);outline-offset:1px}
 button{font:inherit;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px;touch-action:manipulation}
 .go{background:var(--red);color:#fff;font-weight:bold}
@@ -80,7 +80,7 @@ tr.me td{color:var(--red)}
 .card details{background:none;border-radius:0;padding:8px 0 0;margin:10px 0 0;border-top:1px solid var(--line)}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}}
-@media(max-width:520px){#cal{grid-template-columns:repeat(4,1fr)}.ghost{width:100%;margin-right:0}.card{padding:18px 16px}.tile b{font-size:1.3rem}.tile span{font-size:.78rem}}
+@media(max-width:520px){.slots{grid-template-columns:repeat(3,1fr)}#sleigh{width:190px;height:61px}#cal{grid-template-columns:repeat(4,1fr)}.ghost{width:100%;margin-right:0}.card{padding:18px 16px}.tile b{font-size:1.3rem}.tile span{font-size:.78rem}}
 #tp{background:#fff8e6;border:2px dashed var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.95rem}
 #tp:empty{display:none}
 #tp button{margin:4px 6px 0 0;padding:6px 10px;border:1px solid #b08a2a;background:#fff;color:#7a4d0c}
@@ -88,7 +88,38 @@ tr.me td{color:var(--red)}
 #ground{position:relative;z-index:0;flex:none;overflow:hidden;pointer-events:none;height:128px;margin-top:6px}
 #ground svg{display:block;width:800px;max-width:none;height:120px;position:absolute;bottom:0;left:50%;transform:translateX(-50%);overflow:visible}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
-</style></head><body><canvas id="snow" aria-hidden="true"></canvas><main>
+.door.catch .fr{border-color:var(--gold);color:var(--red)}
+.door.catch{opacity:1}
+.strip{background:#eaf3ee;border:1px solid #cfe3d6;color:var(--green);border-radius:10px;padding:8px 14px;margin-bottom:14px;font-size:.95rem}
+.merry{font-size:1.6rem;line-height:1.2;color:var(--green);margin:0 0 6px}
+.note{color:var(--dim);margin:0 0 16px}
+.fin .tile{background:#fff;border:1px solid var(--line)}
+.fin .tiles{margin-bottom:14px}
+.fin .share{width:100%}
+.fin .link{display:block;margin:10px auto 0}
+.bonus .bt{color:var(--red);font-size:1.15rem;margin-bottom:6px}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+.slot{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 2px;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink)}
+.slot small{font-size:.62rem;line-height:1.2;color:var(--dim);text-align:center}
+.slot b{font-size:1.4rem;letter-spacing:.04em;line-height:1.2}
+.slot.k b{color:var(--green)}
+.slot:not(.k){border-style:dashed;border-color:var(--gold)}
+.slot:not(.k) b{color:var(--line)}
+.podium{display:flex;gap:8px;align-items:flex-end;margin:6px 0 16px}
+.pod{flex:1;min-width:0;text-align:center}
+.pod .pn{display:block;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}
+.pod .pn.me{color:var(--red)}
+.pod .ps{display:block;font-size:.78rem;color:var(--dim);margin-bottom:4px}
+.pod .bar{border-radius:8px 8px 0 0;color:#fff;font-weight:bold;font-size:1.4rem;padding-top:6px;line-height:1.2}
+.pod.p1 .bar{height:72px;background:var(--gold)}
+.pod.p2 .bar{height:54px;background:#9fb0a8}
+.pod.p3 .bar{height:40px;background:#b98355}
+#sleigh{position:fixed;left:0;top:10vh;width:250px;height:80px;opacity:0;pointer-events:none;z-index:0;transform:translateX(-300px)}
+#sleigh svg{display:block;width:100%;height:100%}
+#sleigh.fly{opacity:.95;animation:fly 18s linear forwards}
+@keyframes fly{0%{transform:translate(-300px,10px)}30%{transform:translate(30vw,-6px)}60%{transform:translate(60vw,10px)}100%{transform:translate(calc(100vw + 60px),-4px)}}
+@media(prefers-reduced-motion:reduce){#sleigh{display:none}}
+</style></head><body><canvas id="snow" aria-hidden="true"></canvas><div id="sleigh" aria-hidden="true"><svg viewBox="0 0 250 80" xmlns="http://www.w3.org/2000/svg"><path d="M112 41 L226 38" stroke="#e0a93a" stroke-width=".9" fill="none"/><g fill="#6b4a2b" stroke="#6b4a2b"><ellipse cx="140" cy="44" rx="10" ry="5" stroke="none"/><path d="M147 42 L153 34" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="155" cy="32" r="3.2" stroke="none"/><path d="M154 29 L152 21 M152.6 24 L149.5 21.5 M156.5 29 L159 21.5 M158.2 24.5 L161.8 23" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M146 48 L153 55 M143 48 L148 56 M135 48 L127 54 M132 47 L125 51" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M130 42 L126 40" stroke-width="2" stroke-linecap="round" fill="none"/></g><g fill="#6b4a2b" stroke="#6b4a2b"><ellipse cx="176" cy="44" rx="10" ry="5" stroke="none"/><path d="M183 42 L189 34" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="191" cy="32" r="3.2" stroke="none"/><path d="M190 29 L188 21 M188.6 24 L185.5 21.5 M192.5 29 L195 21.5 M194.2 24.5 L197.8 23" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M182 48 L189 55 M179 48 L184 56 M171 48 L163 54 M168 47 L161 51" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M166 42 L162 40" stroke-width="2" stroke-linecap="round" fill="none"/></g><g fill="#6b4a2b" stroke="#6b4a2b"><ellipse cx="212" cy="44" rx="10" ry="5" stroke="none"/><path d="M219 42 L225 34" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="227" cy="32" r="3.2" stroke="none"/><path d="M226 29 L224 21 M224.6 24 L221.5 21.5 M228.5 29 L231 21.5 M230.2 24.5 L233.8 23" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M218 48 L225 55 M215 48 L220 56 M207 48 L199 54 M204 47 L197 51" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M202 42 L198 40" stroke-width="2" stroke-linecap="round" fill="none"/></g><circle cx="230" cy="33" r="1.9" fill="#d62f3a"/><ellipse cx="30" cy="34" rx="13" ry="11" fill="#a8741f"/><path d="M24 25 Q30 20 36 25" stroke="#e0a93a" stroke-width="2" fill="none"/><path d="M16 38 L106 38 Q110 38 108 44 Q102 58 86 58 L34 58 Q16 58 16 46Z" fill="#b3202a"/><path d="M104 38 Q116 34 112 26" stroke="#e0a93a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M10 64 L108 64 Q122 64 118 52" stroke="#e0a93a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M34 58 L34 64 M84 58 L84 64" stroke="#e0a93a" stroke-width="2"/><rect x="58" y="26" width="26" height="16" rx="8" fill="#d62f3a"/><path d="M82 32 L112 41" stroke="#d62f3a" stroke-width="3.4" stroke-linecap="round"/><circle cx="71" cy="20" r="5.5" fill="#f2d3b8"/><path d="M65 18 Q71 4 79 16Z" fill="#d62f3a"/><rect x="64.5" y="16.5" width="13" height="3" rx="1.5" fill="#fff" stroke="#d6e2dd" stroke-width=".6"/><circle cx="79.5" cy="14" r="2.3" fill="#fff" stroke="#d6e2dd" stroke-width=".6"/><path d="M65.5 22 Q71 34 77 22Z" fill="#fff" stroke="#d6e2dd" stroke-width=".6"/></svg></div><main>
 <h1>Cryptmas Advent Calendar</h1>
 <p class="sub" id="sub"></p>
 
@@ -111,8 +142,9 @@ tr.me td{color:var(--red)}
 const LB_URL="https://script.google.com/macros/s/AKfycbzhm01k6XSVjVReakL1rsyxJyb1-LRBhA1oyUo_A1PRA4wwwxelFyWm-X-AT0MCgqYz/exec"; // paste your Apps Script web app URL here to turn on the leaderboard
 const PEN=30;    // seconds added per hint
 const TEST_ENABLED=false; // set to false before sending the real link
+const XMAS_NOTE="Thank you for playing along this December. Merry Christmas!"; // shown on the finale card; edit freely
 const K="cm26-"+"advent";
-const E=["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"];
+const E=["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"];
 const _seed=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const _rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return(t^t>>>14)>>>0};
 const _pc={};
@@ -132,10 +164,14 @@ const KEY=testOn?"cryptic24-2026-test":"cryptic24-2026";
 let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let today=0,runSt=null,LB=null;
+let B={};const BKEY=KEY+"-bonus";try{B=JSON.parse(localStorage.getItem(BKEY)||"{}")}catch(e){}
+const saveB=()=>{try{localStorage.setItem(BKEY,JSON.stringify(B))}catch(e){}};
+let peek=0,sleighDone=false;
+const catchUp=()=>today===25||today===26;
 function calcToday(){
   const now=new Date();
-  today=now<new Date(2026,11,1)?0:now>=new Date(2026,11,25)?25:now.getDate();
-  if(testOn)today=Math.max(0,Math.min(25,T.day==null?1:T.day));
+  today=now<new Date(2026,11,1)?0:now<new Date(2026,11,25)?now.getDate():now<new Date(2026,11,26)?25:now<new Date(2027,0,6)?26:27;
+  if(testOn)today=Math.max(0,Math.min(27,T.day==null?1:T.day));
 }
 calcToday();
 const fin=n=>S[n]&&(S[n].ok||S[n].rev);
@@ -143,35 +179,43 @@ const sc=s=>s.secs+PEN*(s.h||0);
 
 function tp(){
   const e=$("tp");if(!testOn){e.innerHTML="";return}
-  e.innerHTML="<b>Test mode</b> (separate progress, nothing sent to the leaderboard). Simulated day: <b>"+today+"</b><br><button id='t-'>Day −</button><button id='t+'>Day +</button><button id='t0'>Before Dec 1</button><button id='t24'>Day 24</button><button id='t25'>Ended</button><button id='tr'>Reset progress</button><button id='tn'>Reset name</button><button id='tx'>Exit test mode</button>";
-  const set=n=>{T.day=Math.max(0,Math.min(25,n));saveT();calcToday();render()};
-  $("t-").onclick=()=>set(today-1);$("t+").onclick=()=>set(today+1);$("t0").onclick=()=>set(0);$("t24").onclick=()=>set(24);$("t25").onclick=()=>set(25);
-  $("tr").onclick=()=>{S={};save();render()};
+  e.innerHTML="<b>Test mode</b> (separate progress, nothing sent to the leaderboard). Simulated day: <b>"+today+"</b>"+({25:" (Christmas Day)",26:" (catch-up)",27:" (closed)"}[today]||"")+"<br><button id='t-'>Day −</button><button id='t+'>Day +</button><button id='t0'>Before Dec 1</button><button id='t24'>Day 24</button><button id='t25'>Dec 25</button><button id='t26'>Catch-up</button><button id='t27'>Closed</button><button id='ts'>Sleigh</button><button id='tr'>Reset progress</button><button id='tn'>Reset name</button><button id='tx'>Exit test mode</button>";
+  const set=n=>{T.day=Math.max(0,Math.min(27,n));saveT();calcToday();render()};
+  $("t-").onclick=()=>set(today-1);$("t+").onclick=()=>set(today+1);$("t0").onclick=()=>set(0);$("t24").onclick=()=>set(24);$("t25").onclick=()=>set(25);$("t26").onclick=()=>set(26);$("t27").onclick=()=>set(27);$("ts").onclick=()=>sleigh(true);
+  $("tr").onclick=()=>{S={};B={};save();saveB();render()};
   $("tn").onclick=()=>{P.name="";saveP();render()};
   $("tx").onclick=()=>{T.on=false;saveT();location.href=location.pathname};
 }
 document.querySelector("h1").onclick=(()=>{let n=0,tm;return()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(n>=5&&TEST_ENABLED){T.on=!T.on;saveT();location.href=location.pathname}}})();
 
 let statsOpen=false;
-function stats(){
-  const upto=Math.min(today,24);let run=0,best=0,solved=0,tot=0,fast=null,nh=0;
+function calcStats(){
+  const upto=Math.min(today,24);let run=0,best=0,solved=0,tot=0,fast=null,nh=0,ot=0;
   for(let n=1;n<=upto;n++){const s=S[n];
-    if(s&&s.ok){solved++;run++;best=Math.max(best,run);tot+=sc(s);fast=fast==null?sc(s):Math.min(fast,sc(s));if(!s.h)nh++}else run=0}
-  let n=upto;if(today<=24&&!(S[n]&&S[n].ok))n--;
-  let cs=0;while(n>=1&&S[n]&&S[n].ok){cs++;n--}
-  const t=[["Solved",solved+"/"+upto],["Streak",cs],["Best streak",best],["Average time",solved?fmt(tot/solved):"–"],["Fastest",fast==null?"–":fmt(fast)],["No-hint solves",nh]];
+    if(s&&s.ok){solved++;if(!s.late){ot++;run++;best=Math.max(best,run);tot+=sc(s);fast=fast==null?sc(s):Math.min(fast,sc(s));if(!s.h)nh++}else run=0}else run=0}
+  let n=upto;if(today<=24&&!(S[n]&&S[n].ok&&!S[n].late))n--;
+  let cs=0;while(n>=1&&S[n]&&S[n].ok&&!S[n].late){cs++;n--}
+  return{upto,solved,ot,best,cs,tot,fast,nh}
+}
+const rename=()=>{const v=prompt("Your name (shown on the leaderboard):",P.name);if(v&&v.trim()){P.name=v.trim().slice(0,20);saveP();render();send()}};
+function stats(){
+  if(today>24){$("stats").innerHTML="";return}
+  const x=calcStats();
+  const t=[["Solved",x.solved+"/"+x.upto],["Streak",x.cs],["Best streak",x.best],["Average time",x.ot?fmt(x.tot/x.ot):"–"],["Fastest",x.fast==null?"–":fmt(x.fast)],["No-hint solves",x.nh]];
   $("stats").innerHTML="<details id='sd'"+(statsOpen?" open":"")+"><summary>Your stats</summary><div class='tiles'>"+t.map(x=>"<div class='tile'><b>"+x[1]+"</b><span>"+x[0]+"</span></div>").join("")+"</div>"+(P.name?"<button class='link' id='cn'>Playing as "+esc(P.name)+" · change name</button>":"")+"</details>";
   const sd=$("sd");if(sd)sd.ontoggle=()=>{statsOpen=!!sd.open};
-  const cn=$("cn");if(cn)cn.onclick=()=>{const v=prompt("Your name (shown on the leaderboard):",P.name);if(v&&v.trim()){P.name=v.trim().slice(0,20);saveP();render();send()}};
+  const cn=$("cn");if(cn)cn.onclick=rename;
 }
 function shareText(n,st){
   let cs=0;for(let i=n;i>=1&&S[i]&&S[i].ok;i--)cs++;
   const url=(location.origin&&location.origin!=="null")?location.origin+location.pathname:location.href.split(/[?#]/)[0];
   return "🎄 Cryptmas Advent Calendar\nDay "+n+" · "+fmt(sc(st))+" · "+(st.h?st.h+" hint"+(st.h>1?"s":""):"no hints")+" ✅"+(cs>1?"\n🔥 "+cs+"-day streak":"")+"\nCan you beat my time? "+url;
 }
-function shareResult(n,st,btn){
-  const text=shareText(n,st);
-  const flash=m=>{btn.textContent=m;setTimeout(()=>{btn.textContent="Share result"},2000)};
+const siteUrl=()=>(location.origin&&location.origin!=="null")?location.origin+location.pathname:location.href.split(/[?#]/)[0];
+function seasonText(){const x=calcStats();return "🎄 Cryptmas Advent Calendar 2026\nSolved "+x.solved+"/24"+(x.best>1?" · best streak "+x.best:"")+(x.fast!=null?" · fastest "+fmt(x.fast):"")+"\nJoin us next December! "+siteUrl()}
+function shareResult(n,st,btn,txt,label){
+  const text=txt||shareText(n,st),orig=label||"Share result";
+  const flash=m=>{btn.textContent=m;setTimeout(()=>{btn.textContent=orig},2000)};
   const copy=()=>{
     const manual=()=>{try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");document.body.removeChild(ta);if(ok){flash("Copied to clipboard");return}}catch(e){}prompt("Copy your result:",text)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>flash("Copied to clipboard"),manual);else manual();
@@ -180,7 +224,14 @@ function shareResult(n,st,btn){
   copy();
 }
 let opening=false;
-function startDay(n){if(n!==today)return;const st=S[n]||(S[n]={h:0,g:0});if(!st.t0){st.t0=Date.now();save()}render()}
+function startDay(n){
+  const cu=catchUp()&&n>=1&&n<=24&&!fin(n);
+  if(!(n===today||cu))return;
+  const st=S[n]||(S[n]={h:0,g:0});
+  peek=0;
+  if(cu){st.late=1;st.t0=Date.now();st.h=0;st.g=0}
+  else if(!st.t0)st.t0=Date.now();
+  save();render()}
 function openDoor(n,b){
   if(opening)return;
   if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches){startDay(n);return}
@@ -189,12 +240,47 @@ function openDoor(n,b){
 }
 function cal(show){
   const c=$("cal");c.innerHTML="";if(!show)return;
-  E.forEach((_,i)=>{const n=i+1,b=document.createElement("button"),open=n===today&&!fin(n);
-    b.className="door"+(S[n]&&S[n].ok?" done":S[n]&&S[n].rev?" rev":n<today?" missed":"")+(n===today?" today":"");
+  E.slice(0,24).forEach((_,i)=>{const n=i+1,b=document.createElement("button"),open=!fin(n)&&(catchUp()||n===today);
+    b.className="door"+(S[n]&&S[n].ok?" done":S[n]&&S[n].rev?" rev":catchUp()?" catch":n<today?" missed":"")+(n===today?" today":"");
     b.innerHTML="<span class='bk'>✦</span><span class='fr'>"+n+"</span>";b.disabled=!open;
-    b.setAttribute("aria-label","Day "+n+(S[n]&&S[n].ok?", solved":S[n]&&S[n].rev?", revealed":n<today?", missed":n===today?", tap to open today's puzzle":", locked"));
+    b.setAttribute("aria-label","Day "+n+(S[n]&&S[n].ok?", solved":S[n]&&S[n].rev?", revealed":catchUp()?", tap to play (catch-up)":n<today?", missed":n===today?", tap to open today's puzzle":", locked"));
     if(open)b.onclick=()=>openDoor(n,b);
     c.appendChild(b)});
+}
+const activeLate=()=>{for(let k=1;k<=24;k++){const s=S[k];if(s&&s.late&&s.t0&&!fin(k))return k}return 0};
+function sleigh(force){
+  const s=$("sleigh");if(!s)return;
+  if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(!force){try{if(sessionStorage.getItem("cm-sleigh"))return;sessionStorage.setItem("cm-sleigh","1")}catch(e){}}
+  s.classList.remove("fly");void s.offsetWidth;s.classList.add("fly");
+  if(!s._w&&s.addEventListener){s._w=1;s.addEventListener("animationend",()=>s.classList.remove("fly"))}
+}
+function bonusHTML(){
+  const b=pz(25);
+  if(B.ok)return "<div class='card bonus'><div class='bt'>Christmas Day bonus</div><div class='sum'><b class='good'>"+b.a+"</b><span>Solved ✓</span></div></div>";
+  if(today>26)return "";
+  const sl=b.s.map((q,i)=>{const d=q[0],pos=q[1],k=!!fin(d),L=k?pz(d).a.charAt(pos-1):"";
+    return "<button class='slot"+(k?" k":"")+"' id='slot"+i+"'"+(k?" disabled":"")+" aria-label='Day "+d+", letter "+pos+(k?", "+L:", tap to play day "+d)+"'><small>Day "+d+"<br>letter "+pos+"</small><b>"+(L||"?")+"</b></button>"}).join("");
+  return "<div class='card bonus'><div class='bt'>Christmas Day bonus</div><p class='def'>Definition: <i>"+esc(b.d)+"</i></p><div class='slots'>"+sl+"</div><p class='sub' style='margin:0 0 12px'>Each box holds one letter from a day’s answer. Solve that day to fill its box (tap an empty box to play it), then spell the word.</p><div class='row'><input id='bin' autocomplete='off' autocorrect='off' autocapitalize='characters' spellcheck='false' aria-label='Bonus answer'><button class='go' id='bgo'>Guess</button></div><p class='msg' id='bmsg'></p></div>";
+}
+function finaleHTML(){
+  const x=calcStats(),closed=today>26;
+  const tl=[["Solved",x.solved+"/24"],["Best streak",x.best],["Fastest",x.fast==null?"–":fmt(x.fast)],["Average time",x.ot?fmt(x.tot/x.ot):"–"],["No-hint solves",x.nh],["Total time",x.ot?fmt(x.tot):"–"]];
+  let h="";
+  if(peek&&fin(peek)){const s=S[peek],a=pz(peek).a;h+="<div class='strip'>"+(s.ok?"✓ Day "+peek+" · "+a+" · "+fmt(sc(s))+" · catch-up":"Day "+peek+" · "+a+" · revealed")+"</div>"}
+  h+="<div class='card fin'><div class='merry'>"+(closed?"Thanks for playing, ":"Merry Christmas, ")+esc(P.name)+"</div><p class='note'>"+esc(XMAS_NOTE)+"</p><div class='tiles'>"+tl.map(y=>"<div class='tile'><b>"+y[1]+"</b><span>"+y[0]+"</span></div>").join("")+"</div><button class='go share' id='fshare'>Share my season</button><div><button class='link' id='cn'>Playing as "+esc(P.name)+" · change name</button></div></div>";
+  return h+bonusHTML();
+}
+function wireFinale(){
+  const sb=$("fshare");if(sb)sb.onclick=()=>shareResult(0,null,sb,seasonText(),"Share my season");
+  const cn=$("cn");if(cn)cn.onclick=rename;
+  const b=pz(25);
+  b.s.forEach((q,i)=>{const el=$("slot"+i);if(el&&!fin(q[0]))el.onclick=()=>startDay(q[0])});
+  const bg=$("bgo"),bi=$("bin");
+  if(bg&&bi){const go=()=>{const v=bi.value.toUpperCase().replace(/[^A-Z]/g,"");if(!v)return;
+    if(v===b.a){B.ok=1;saveB();render()}
+    else{$("bmsg").textContent="Not quite. Fill every box, then read the letters in order.";$("bmsg").className="msg bad";bi.classList.remove("shake");void bi.offsetWidth;bi.classList.add("shake");bi.select()}};
+    bg.onclick=go;bi.onkeydown=e=>{if(e.key==="Enter")go()}}
 }
 function render(){
   tp();runSt=null;const M=$("main");let showCal=false,msg="",done=false;
@@ -205,12 +291,16 @@ function render(){
     const go=()=>{const v=$("nm").value.trim();if(!v)return;P.name=v.slice(0,20);saveP();render();send()};
     $("nb").onclick=go;$("nm").onkeydown=e=>{if(e.key==="Enter")go()};return;
   }
-  const n=today;
+  let n=today;
+  if(today>24)n=(catchUp()&&activeLate())||25;
   if(today<1){M.innerHTML="";showCal=true;msg="Hi "+P.name+". The first door opens December 1."}
-  else if(n>24){M.innerHTML="";msg="The calendar has ended. You solved "+Object.values(S).filter(s=>s.ok).length+" of 24."}
+  else if(n>24){
+    done=true;M.innerHTML=finaleHTML();wireFinale();showCal=catchUp();
+    msg=catchUp()?"Catch-up is open until January 5. Tap any door you missed to play it. These solves don’t count on the leaderboard.":"The calendar is closed for this year. See you next December 1.";
+  }
   else{
-    const p=pz(n),st=S[n]||{h:0,g:0},ans=p.a;
-    const head="<p class='def'>Day "+n+" · Definition: <i>"+esc(p.d)+"</i></p><div class='x'>"+esc(p.x)+"</div>";
+    const p=pz(n),st=S[n]||{h:0,g:0},ans=p.a,lt=!!st.late;
+    const head="<p class='def'>Day "+n+(lt?" · catch-up":"")+" · Definition: <i>"+esc(p.d)+"</i></p><div class='x'>"+esc(p.x)+"</div>";
     if(fin(n)){
       done=true;
       const meta=st.ok?"Day "+n+" · "+fmt(sc(st))+(st.h?" with "+st.h+" hint"+(st.h>1?"s":""):", no hints"):"Day "+n+" · revealed, no score";
@@ -220,31 +310,35 @@ function render(){
     }else if(!st.t0){
       M.innerHTML="";showCal=true;msg="Today is day "+n+". Tap door "+n+" to open the puzzle and start your timer.";
     }else{
-      runSt=st;
+      runSt=st;if(lt)msg="Catch-up: this one won’t count on the leaderboard.";
       let h=head+"<div class='tm' id='tm'></div><div class='row'><input id='in' autocomplete='off' autocorrect='off' autocapitalize='characters' spellcheck='false' enterkeyhint='go' aria-label='Your answer'><button class='go' id='go'>Guess</button></div><p class='msg' id='msg'></p>";
       const hs=[];if(st.h>=1)hs.push("The answer has "+p.n+" letters.");if(st.h>=2)hs.push("First step: "+p.s[0]);if(st.h>=3)hs.push("Full breakdown: "+p.s.join(" → "));
       if(hs.length)h+="<ul class='hints'>"+hs.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul>";
       if(st.h<3)h+="<button class='ghost' id='hint'>"+["Hint: letter count","Hint: first step","Hint: full breakdown"][st.h]+" (+"+PEN+"s)</button>";
-      h+="<div><button class='link' id='give'>Reveal answer</button></div>";
+      h+="<div><button class='link' id='give'>Reveal answer</button></div>"+(lt?"<div><button class='link' id='back'>Back to the calendar</button></div>":"");
       M.innerHTML="<div class='card'>"+h+"</div>";
       const inp=$("in");
       const go=()=>{const v=inp.value.toUpperCase().replace(/[^A-Z]/g,"");if(!v)return;
-        if(v===ans){st.ok=true;st.secs=Math.floor((Date.now()-st.t0)/1000);st.sent=false;save();render();send()}
+        if(v===ans){st.ok=true;st.secs=Math.floor((Date.now()-st.t0)/1000);st.sent=lt;if(lt)peek=n;save();render();send()}
         else{st.g++;save();$("msg").textContent="Not quite. Re-read the symbols and work inside-out.";$("msg").className="msg bad";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select()}};
       $("go").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};inp.focus();
       const hb=$("hint");if(hb)hb.onclick=()=>{const v=inp.value;st.h++;save();render();$("in").value=v};
-      $("give").onclick=()=>{if(confirm("Reveal the answer? Today’s puzzle ends with no score and breaks your streak.")){st.rev=true;save();render()}};
+      $("give").onclick=()=>{if(confirm(lt?"Reveal the answer? This door will be marked revealed.":"Reveal the answer? Today’s puzzle ends with no score and breaks your streak.")){st.rev=true;if(lt)peek=n;save();render()}};
+      const bk=$("back");if(bk)bk.onclick=()=>{delete st.t0;save();render()};
       tick();
     }
   }
   $("sub").textContent=msg;$("key").hidden=done;cal(showCal);stats();drawLB();
+  const boost=today===25?1.8:1;
+  if(window.SNOW_BOOST!==boost){window.SNOW_BOOST=boost;if(window.snowResize)window.snowResize()}
+  if(today===25&&!sleighDone){sleighDone=true;setTimeout(()=>sleigh(false),1500)}
 }
 function tick(){const el=$("tm");if(!el||!runSt)return;const e=Math.floor((Date.now()-runSt.t0)/1000);el.innerHTML="⏱ "+fmt(e+PEN*(runSt.h||0))+(runSt.h?"<small>includes +"+PEN*runSt.h+"s hints</small>":"")}
 setInterval(tick,500);
 
 function send(){
   if(testOn||!LB_URL||!P.name)return;
-  const todo=Object.keys(S).filter(n=>S[n].ok&&!S[n].sent);
+  const todo=Object.keys(S).filter(n=>S[n].ok&&!S[n].sent&&!S[n].late);
   Promise.all(todo.map(n=>fetch(LB_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id:P.id,name:P.name,day:+n,secs:S[n].secs,hints:S[n].h||0})}).then(()=>{S[n].sent=true;save()}).catch(()=>{}))).then(()=>{if(todo.length)setTimeout(loadLB,1500)});
 }
 function loadLB(){
@@ -264,8 +358,12 @@ function drawLB(){
     out+="<h2>Today’s board</h2>"+(t.length?tbl(["#","Name","Time"],t.map((r,i)=>"<tr class='"+(r.id===P.id?"me":"")+"'><td>"+(i+1)+"</td><td>"+esc(r.name)+(r.h?" ("+r.h+" hint"+(r.h>1?"s":"")+")":"")+"</td><td>"+fmt(r.sc)+"</td></tr>").join("")):"<p class='sub'>No one has finished yet.</p>");
   }
   const g={};rows.forEach(r=>{const o=g[r.id]||(g[r.id]={id:r.id,name:r.name,n:0,t:0});o.name=r.name;o.n++;o.t+=r.sc});
-  const o=Object.values(g).sort((a,b)=>b.n-a.n||a.t-b.t).slice(0,10);
-  out+="<h2 style='margin-top:20px'>Overall</h2>"+(o.length?tbl(["#","Name","Solved · total time"],o.map((r,i)=>"<tr class='"+(r.id===P.id?"me":"")+"'><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+r.n+" · "+fmt(r.t)+"</td></tr>").join("")):"<p class='sub'>Nothing yet.</p>");
+  const all=Object.values(g).sort((a,b)=>b.n-a.n||a.t-b.t),o=all.slice(0,10),fs=today>24;
+  const row=(r,i)=>"<tr class='"+(r.id===P.id?"me":"")+"'><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+r.n+" · "+fmt(r.t)+"</td></tr>";
+  out+="<h2 style='margin-top:"+(fs?0:20)+"px'>"+(fs?"Final standings":"Overall")+"</h2>";
+  if(fs&&all.length)out+="<div class='podium'>"+[1,0,2].filter(i=>all[i]).map(i=>"<div class='pod p"+(i+1)+"'><span class='pn"+(all[i].id===P.id?" me":"")+"'>"+esc(all[i].name)+"</span><span class='ps'>"+all[i].n+" · "+fmt(all[i].t)+"</span><div class='bar'>"+(i+1)+"</div></div>").join("")+"</div>";
+  const mi=fs?all.findIndex(r=>r.id===P.id):-1;
+  out+=o.length?tbl(["#","Name","Solved · total time"],o.map(row).join("")+(mi>=10?row(all[mi],mi):"")):"<p class='sub'>Nothing yet.</p>";
   el.innerHTML=out;
 }
 const relayout=()=>{const c=$("cal");if(!c)return;c.style.display="none";void c.offsetHeight;c.style.display=""};
@@ -281,14 +379,14 @@ var mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");if(mq&&
 var x=c.getContext("2d"),W=0,H=0,dpr=1,F=[],last=0,run=false;
 function mk(top){var r=1.3+Math.random()*2.7;return{x:Math.random()*W,y:top?-6:Math.random()*H,r:r,v:12+r*8+Math.random()*8,a:.22+Math.random()*.33,p:Math.random()*6.28,s:.4+Math.random()*.7,d:8+Math.random()*14}}
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-var n=Math.max(34,Math.min(85,Math.round(W/9)));while(F.length<n)F.push(mk(false));F.length=n}
+var n=Math.round(Math.max(34,Math.min(85,Math.round(W/9)))*(window.SNOW_BOOST||1));while(F.length<n)F.push(mk(false));F.length=n}
 function tick(t){if(!run)return;var dt=Math.min(.05,(t-last)/1000||0);last=t;x.clearRect(0,0,W,H);
 for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt;f.p+=f.s*dt;var px=f.x+Math.sin(f.p)*f.d;
 if(f.y>H+6){F[i]=mk(true);continue}
 x.beginPath();x.fillStyle="rgba(110,150,175,"+f.a+")";x.arc(px,f.y,f.r,0,6.283);x.fill()}
 requestAnimationFrame(tick)}
 function go(){if(run)return;run=true;last=performance.now();requestAnimationFrame(tick)}
-size();go();
+window.snowResize=size;size();go();
 addEventListener("resize",size);addEventListener("orientationchange",function(){setTimeout(size,200)});
 document.addEventListener("visibilitychange",function(){if(document.hidden)run=false;else go()});
 }catch(e){}})();
